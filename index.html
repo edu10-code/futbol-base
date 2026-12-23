@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fútbol Base · Planificación 10 Semanas (Sub-6 a Sub-15)</title>
+  <title>Fútbol Base · Plan 10 Semanas (3 Días × 90 min)</title>
   <style>
     :root {
       --bg: #f3f7fb;
@@ -12,7 +12,6 @@
       --text: #0f2942;
       --muted: #52606d;
       --primary: #0b69a3;
-      --primary-dark: #074b76;
       --accent: #0d9488;
       --accent-hover: #0f766e;
       --border: #d9e2ec;
@@ -33,7 +32,6 @@
       --text: #f0f4f8;
       --muted: #9fb3c8;
       --primary: #38bdf8;
-      --primary-dark: #0ea5e9;
       --accent: #2dd4bf;
       --accent-hover: #14b8a6;
       --border: #243b53;
@@ -63,7 +61,7 @@
     header {
       background: linear-gradient(135deg, #074b76 0%, #0b69a3 55%, #0d9488 100%);
       color: #ffffff;
-      padding: 1.25rem 1rem;
+      padding: 1.2rem 1rem;
       box-shadow: var(--shadow);
       position: sticky;
       top: 0;
@@ -71,7 +69,7 @@
     }
 
     .header-inner {
-      max-width: 1220px;
+      max-width: 1260px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -81,13 +79,13 @@
     }
 
     .brand h1 {
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 800;
       letter-spacing: -0.01em;
     }
 
     .brand p {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       opacity: 0.92;
     }
 
@@ -102,20 +100,18 @@
       border: none;
       border-radius: 8px;
       font-weight: 600;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       transition: all 0.2s;
     }
 
     .btn-header {
       background: rgba(255, 255, 255, 0.18);
       color: #fff;
-      padding: 0.48rem 0.8rem;
+      padding: 0.46rem 0.78rem;
       border: 1px solid rgba(255, 255, 255, 0.3);
     }
 
-    .btn-header:hover {
-      background: rgba(255, 255, 255, 0.3);
-    }
+    .btn-header:hover { background: rgba(255, 255, 255, 0.3); }
 
     .btn-primary {
       background: var(--accent);
@@ -123,9 +119,7 @@
       padding: 0.55rem 1rem;
     }
 
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
+    .btn-primary:hover { background: var(--accent-hover); }
 
     .btn-outline {
       background: transparent;
@@ -140,12 +134,11 @@
     }
 
     main {
-      max-width: 1220px;
+      max-width: 1260px;
       margin: 1.25rem auto;
       padding: 0 1rem 3rem;
     }
 
-    /* Pestañas de categorías */
     .cat-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -168,7 +161,6 @@
       border-color: var(--primary);
     }
 
-    /* Banner etapa + progreso */
     .stage-panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -184,13 +176,11 @@
     }
 
     @media (max-width: 720px) {
-      .stage-panel {
-        grid-template-columns: 1fr;
-      }
+      .stage-panel { grid-template-columns: 1fr; }
     }
 
     .stage-panel h2 {
-      font-size: 1.15rem;
+      font-size: 1.14rem;
       color: var(--primary);
       margin-bottom: 0.2rem;
     }
@@ -200,8 +190,15 @@
       font-size: 0.9rem;
     }
 
+    .schedule-note {
+      margin-top: 0.35rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
     .progress-box {
-      min-width: 210px;
+      min-width: 220px;
       background: var(--surface-alt);
       padding: 0.7rem 0.9rem;
       border-radius: 10px;
@@ -230,16 +227,15 @@
       transition: width 0.3s ease;
     }
 
-    /* Barra de filtros y leyenda */
     .controls {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 0.9rem 1rem;
-      margin-bottom: 1.1rem;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.2rem;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 0.7rem;
       align-items: center;
       justify-content: space-between;
       box-shadow: var(--shadow);
@@ -248,7 +244,7 @@
     .filter-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.45rem;
       align-items: center;
     }
 
@@ -257,44 +253,28 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 0.48rem 0.7rem;
-      font-size: 0.88rem;
+      padding: 0.46rem 0.68rem;
+      font-size: 0.86rem;
     }
 
-    .pillar-pill {
-      padding: 0.38rem 0.75rem;
+    .day-pill {
+      padding: 0.38rem 0.72rem;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-alt);
       color: var(--text);
-      font-size: 0.82rem;
+      font-size: 0.81rem;
     }
 
-    .pillar-pill.active[data-pillar="all"] {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .pillar-pill.active[data-pillar="fisico"] {
-      background: var(--fisico);
-      color: #fff;
-      border-color: var(--fisico);
-    }
-    .pillar-pill.active[data-pillar="tecnico"] {
-      background: var(--tecnico);
-      color: #fff;
-      border-color: var(--tecnico);
-    }
-    .pillar-pill.active[data-pillar="tactico"] {
-      background: var(--tactico);
-      color: #fff;
-      border-color: var(--tactico);
-    }
+    .day-pill.active[data-day="all"] { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .day-pill.active[data-day="1"] { background: var(--fisico); color: #fff; border-color: var(--fisico); }
+    .day-pill.active[data-day="2"] { background: var(--tecnico); color: #fff; border-color: var(--tecnico); }
+    .day-pill.active[data-day="3"] { background: var(--tactico); color: #fff; border-color: var(--tactico); }
 
     .legend {
       display: flex;
-      gap: 0.85rem;
-      font-size: 0.8rem;
+      gap: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
       flex-wrap: wrap;
     }
@@ -307,24 +287,21 @@
       margin-right: 4px;
     }
 
-    /* Secciones por semana */
-    .week-block {
-      margin-bottom: 1.75rem;
-    }
+    .week-block { margin-bottom: 2rem; }
 
     .week-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.75rem;
-      padding-bottom: 0.35rem;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.4rem;
       border-bottom: 2px solid var(--border);
       flex-wrap: wrap;
       gap: 0.5rem;
     }
 
     .week-header h3 {
-      font-size: 1.08rem;
+      font-size: 1.1rem;
       color: var(--primary);
     }
 
@@ -336,8 +313,8 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 1.05rem;
     }
 
     .card {
@@ -351,12 +328,10 @@
       transition: transform 0.15s ease, opacity 0.2s ease;
     }
 
-    .card:hover {
-      transform: translateY(-2px);
-    }
+    .card:hover { transform: translateY(-2px); }
 
     .card.completed {
-      opacity: 0.78;
+      opacity: 0.8;
       border-color: var(--accent);
     }
 
@@ -379,7 +354,7 @@
       padding: 0.95rem 1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
+      gap: 0.55rem;
       flex: 1;
     }
 
@@ -388,12 +363,30 @@
       justify-content: space-between;
       align-items: center;
       gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .badges-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .day-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.18rem 0.5rem;
+      border-radius: 6px;
     }
 
     .badge {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 0.2rem 0.55rem;
+      padding: 0.2rem 0.52rem;
       border-radius: 6px;
       text-transform: uppercase;
       letter-spacing: 0.02em;
@@ -406,7 +399,7 @@
     .check-label {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.3rem;
       font-size: 0.78rem;
       color: var(--muted);
       cursor: pointer;
@@ -414,27 +407,55 @@
     }
 
     .card h4 {
-      font-size: 1rem;
+      font-size: 1.02rem;
       line-height: 1.3;
     }
 
-    .card p {
-      font-size: 0.87rem;
-      color: var(--muted);
+    .phases {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
       flex: 1;
+    }
+
+    .phase-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: 8px;
+      padding: 0.5rem 0.65rem;
+      font-size: 0.84rem;
+    }
+
+    .phase-box.warmup { border-left-color: #f59e0b; }
+    .phase-box.main { border-left-color: var(--primary); }
+    .phase-box.match { border-left-color: var(--accent); }
+
+    .phase-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.15rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .phase-box p {
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.38;
     }
 
     .meta-row {
       display: flex;
-      gap: 0.7rem;
+      gap: 0.65rem;
       flex-wrap: wrap;
       font-size: 0.78rem;
       color: var(--text);
-      opacity: 0.88;
-      background: var(--surface-alt);
-      padding: 0.4rem 0.6rem;
-      border-radius: 7px;
-      border: 1px solid var(--border);
+      opacity: 0.9;
+      padding-top: 0.15rem;
     }
 
     .card-footer {
@@ -443,45 +464,32 @@
       align-items: center;
       padding-top: 0.55rem;
       border-top: 1px solid var(--border);
-      margin-top: 0.3rem;
+      margin-top: 0.25rem;
       gap: 0.5rem;
     }
 
     .card-link {
       color: var(--primary);
       text-decoration: none;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 600;
     }
 
-    .card-link:hover {
-      text-decoration: underline;
-    }
+    .card-link:hover { text-decoration: underline; }
 
-    .card-actions {
-      display: flex;
-      gap: 0.3rem;
-    }
+    .card-actions { display: flex; gap: 0.3rem; }
 
     .btn-sm {
-      padding: 0.25rem 0.5rem;
+      padding: 0.24rem 0.5rem;
       font-size: 0.76rem;
       background: transparent;
       color: var(--muted);
       border: 1px solid var(--border);
     }
 
-    .btn-sm:hover {
-      color: var(--primary);
-      border-color: var(--primary);
-    }
+    .btn-sm:hover { color: var(--primary); border-color: var(--primary); }
+    .btn-sm.del:hover { color: var(--danger); border-color: var(--danger); }
 
-    .btn-sm.del:hover {
-      color: var(--danger);
-      border-color: var(--danger);
-    }
-
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -493,15 +501,13 @@
       z-index: 100;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal {
       background: var(--surface);
       color: var(--text);
       width: 100%;
-      max-width: 520px;
+      max-width: 560px;
       max-height: 92vh;
       overflow-y: auto;
       border-radius: 12px;
@@ -510,10 +516,7 @@
       box-shadow: var(--shadow);
     }
 
-    .modal h2 {
-      font-size: 1.15rem;
-      margin-bottom: 0.9rem;
-    }
+    .modal h2 { font-size: 1.15rem; margin-bottom: 0.9rem; }
 
     .form-row {
       display: grid;
@@ -521,35 +524,39 @@
       gap: 0.65rem;
     }
 
-    @media (max-width: 520px) {
-      .form-row { grid-template-columns: 1fr; }
+    .form-row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.55rem;
     }
 
-    .form-group {
-      margin-bottom: 0.75rem;
+    @media (max-width: 560px) {
+      .form-row, .form-row-3 { grid-template-columns: 1fr; }
     }
+
+    .form-group { margin-bottom: 0.72rem; }
 
     .form-group label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.22rem;
     }
 
     .form-group input,
     .form-group select,
     .form-group textarea {
       width: 100%;
-      padding: 0.5rem 0.65rem;
+      padding: 0.48rem 0.65rem;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     .form-group textarea {
-      min-height: 75px;
+      min-height: 58px;
       resize: vertical;
     }
 
@@ -569,9 +576,7 @@
       color: var(--muted);
     }
 
-    #importFileInput {
-      display: none;
-    }
+    #importFileInput { display: none; }
   </style>
 </head>
 <body>
@@ -579,20 +584,20 @@
     <div class="header-inner">
       <div class="brand">
         <h1>Fútbol Base · Plan 10 Semanas</h1>
-        <p>Microciclo estructurado estilo La Masia (Físico, Técnico y Táctico)</p>
+        <p>3 sesiones interdiarias por semana (Lun · Mié · Vie) · 90 min por sesión</p>
       </div>
       <div class="header-actions">
         <button class="btn-header" id="themeToggle" type="button">Modo oscuro</button>
         <button class="btn-header" id="exportBtn" type="button">Exportar JSON</button>
         <button class="btn-header" id="importBtn" type="button">Importar JSON</button>
         <input type="file" id="importFileInput" accept=".json" />
+        <button class="btn-header" id="resetBtn" type="button">Restablecer base</button>
         <button class="btn-header" id="openModalBtn" type="button">+ Nueva sesión</button>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Categorías -->
     <div class="cat-tabs" id="catTabs">
       <button class="cat-btn active" data-cat="sub6">Sub-6 (4–5 años)</button>
       <button class="cat-btn" data-cat="sub8">Sub-8 (6–8 años)</button>
@@ -601,11 +606,13 @@
       <button class="cat-btn" data-cat="sub15">Sub-15 (13–15 años)</button>
     </div>
 
-    <!-- Panel de etapa y progreso -->
     <div class="stage-panel">
       <div>
         <h2 id="stageTitle"></h2>
         <p id="stageDesc"></p>
+        <div class="schedule-note">
+          Esquema de cada sesión (90 min): Calentamiento (15 min) · Parte Principal (50 min) · Partido (25 min)
+        </div>
       </div>
       <div class="progress-box">
         <div class="progress-label">
@@ -618,7 +625,6 @@
       </div>
     </div>
 
-    <!-- Controles y filtros -->
     <div class="controls">
       <div class="filter-group">
         <select id="weekFilter" aria-label="Filtrar por semana">
@@ -635,33 +641,32 @@
           <option value="10">Semana 10</option>
         </select>
 
-        <button class="pillar-pill active" data-pillar="all" type="button">Todos</button>
-        <button class="pillar-pill" data-pillar="fisico" type="button">Físico</button>
-        <button class="pillar-pill" data-pillar="tecnico" type="button">Técnico</button>
-        <button class="pillar-pill" data-pillar="tactico" type="button">Táctico</button>
+        <button class="day-pill active" data-day="all" type="button">Todos los días</button>
+        <button class="day-pill" data-day="1" type="button">Día 1 · Físico</button>
+        <button class="day-pill" data-day="2" type="button">Día 2 · Técnico</button>
+        <button class="day-pill" data-day="3" type="button">Día 3 · Táctico</button>
       </div>
 
       <div class="filter-group">
         <input type="search" id="searchInput" placeholder="Buscar ejercicio o material..." />
         <div class="legend">
-          <span><i class="legend-dot" style="background:var(--fisico)"></i>Físico</span>
-          <span><i class="legend-dot" style="background:var(--tecnico)"></i>Técnico</span>
-          <span><i class="legend-dot" style="background:var(--tactico)"></i>Táctico</span>
+          <span><i class="legend-dot" style="background:var(--fisico)"></i>Día 1 (Lun)</span>
+          <span><i class="legend-dot" style="background:var(--tecnico)"></i>Día 2 (Mié)</span>
+          <span><i class="legend-dot" style="background:var(--tactico)"></i>Día 3 (Vie)</span>
         </div>
       </div>
     </div>
 
-    <!-- Contenido agrupado por semanas -->
     <div id="weeksContainer"></div>
   </main>
 
-  <!-- Modal crear/editar -->
+  <!-- Modal crear / editar -->
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal">
-      <h2 id="modalTitle">Nueva sesión / ejercicio</h2>
+      <h2 id="modalTitle">Nueva sesión (90 min)</h2>
       <form id="sessionForm">
         <input type="hidden" id="editId" />
-        <div class="form-row">
+        <div class="form-row-3">
           <div class="form-group">
             <label for="catInput">Categoría</label>
             <select id="catInput" required>
@@ -687,41 +692,43 @@
               <option value="10">Semana 10</option>
             </select>
           </div>
-        </div>
-
-        <div class="form-row">
           <div class="form-group">
-            <label for="pillarInput">Pilar</label>
-            <select id="pillarInput" required>
-              <option value="fisico">Físico / Coordinativo</option>
-              <option value="tecnico">Técnico</option>
-              <option value="tactico">Táctico / Juego de Posición</option>
+            <label for="dayInput">Día (Interdiario)</label>
+            <select id="dayInput" required>
+              <option value="1">Día 1 (Lun) · Físico</option>
+              <option value="2">Día 2 (Mié) · Técnico</option>
+              <option value="3">Día 3 (Vie) · Táctico</option>
             </select>
           </div>
-          <div class="form-group">
-            <label for="durationInput">Duración (min)</label>
-            <input type="number" id="durationInput" min="1" max="120" value="15" required />
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="titleInput">Título del ejercicio</label>
-          <input type="text" id="titleInput" placeholder="Ej: Rondo 4 vs 2 con control orientado" required />
-        </div>
-
-        <div class="form-group">
-          <label for="materialsInput">Materiales</label>
-          <input type="text" id="materialsInput" placeholder="Ej: 4 conos, 1 balón, petos" />
-        </div>
-
-        <div class="form-group">
-          <label for="notesInput">Descripción / Consignas clave</label>
-          <textarea id="notesInput" placeholder="Reglas, variantes, objetivos y recordatorios..." required></textarea>
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label for="mediaTypeInput">Tipo de recurso</label>
+            <label for="titleInput">Título de la sesión</label>
+            <input type="text" id="titleInput" placeholder="Ej: Velocidad de reacción y freno" required />
+          </div>
+          <div class="form-group">
+            <label for="materialsInput">Materiales</label>
+            <input type="text" id="materialsInput" placeholder="Ej: Conos, aros, balones, petos" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="warmupInput">Calentamiento (15 min)</label>
+          <textarea id="warmupInput" placeholder="Activación, movilidad, juego previo..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="mainInput">Parte Principal (50 min)</label>
+          <textarea id="mainInput" placeholder="Circuitos, tareas, series, repeticiones..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="matchInput">Parte del Partido (25 min)</label>
+          <textarea id="matchInput" placeholder="Juego reducido o partido condicionado aplicando el tema..." required></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="mediaTypeInput">Tipo de recurso (opcional)</label>
             <select id="mediaTypeInput">
               <option value="none">Solo texto / enlace</option>
               <option value="image">Imagen (URL)</option>
@@ -743,35 +750,51 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "futbol_base_10_semanas_v2";
+    const STORAGE_KEY = "futbol_base_3dias_90min_v3";
     const THEME_KEY = "futbol_base_theme";
 
     const stages = {
       sub6: {
         label: "Sub-6 (4–5 años)",
-        title: "Sub-6: Descubrimiento y relación con el balón",
-        desc: "Prioridad absoluta al juego lúdico, psicomotricidad global, equilibrio, conducción libre y familiarización sin presión táctica."
+        title: "Sub-6: Iniciación y psicomotricidad",
+        desc: "Prioridad al juego lúdico, equilibrio, orientación espacial y familiarización libre con el balón.",
+        warmupDefault: "Movilidad articular lúdica, trote suave con cambios de ritmo y juego de persecución sin balón (15 min).",
+        matchFormat: "Partiditos 2 vs 2 / 3 vs 3 sin arquero"
       },
       sub8: {
         label: "Sub-8 (6–8 años)",
-        title: "Sub-8: Coordinación y primeros principios",
-        desc: "Control y pase básico, conducción con ambos perfiles, percepción espacial y duelos 1 vs 1 / 2 vs 2."
+        title: "Sub-8: Coordinación y fundamentos básicos",
+        desc: "Conducción con ambos pies, control y pase raso, reacción y primeros duelos 1 vs 1 y 2 vs 2.",
+        warmupDefault: "Activación dinámica en espacio reducido, movilidad y rondos suaves de familiarización con balón (15 min).",
+        matchFormat: "Partidos 4 vs 4 con miniporterías"
       },
       sub10: {
         label: "Sub-10 (9–10 años)",
         title: "Sub-10: Técnica aplicada y primeros rondos",
-        desc: "Control orientado, perfil corporal, apoyos cercanos, triangulaciones y comprensión básica de amplitud y profundidad."
+        desc: "Control orientado, perfil corporal, apoyos cercanos, triangulaciones y noción de amplitud.",
+        warmupDefault: "Trote progresivo, movilidad de cadera/tobillo y rondo de activación 4 vs 1 a 2 toques (15 min).",
+        matchFormat: "Partidos 5 vs 5 / 7 vs 7 condicionados"
       },
       sub12: {
         label: "Sub-12 (11–12 años)",
         title: "Sub-12: Juego de posición y toma de decisiones",
-        desc: "Rondos direccionales, tercer hombre, superioridades numéricas, presión tras pérdida y lectura de espacios libres."
+        desc: "Rondos direccionales, tercer hombre, superioridades numéricas y presión tras pérdida.",
+        warmupDefault: "Movilidad dinámica, prevención neuromuscular corta y rondo 4 vs 2 buscando pase interior (15 min).",
+        matchFormat: "Partidos 7 vs 7 / 9 vs 9 temáticos"
       },
       sub15: {
         label: "Sub-15 (13–15 años)",
         title: "Sub-15: Consolidación táctica e intensidad",
-        desc: "Microciclo de alta especificidad: conservación bajo presión, transiciones rápidas, líneas de pase interiores y fuerza funcional integrada."
+        desc: "Conservación bajo presión, transiciones rápidas, líneas de pase interiores y fuerza funcional integrada.",
+        warmupDefault: "Activación FIFA 11+ reducida, movilidad dinámica y conservación 5 vs 2 a alta intensidad (15 min).",
+        matchFormat: "Partidos 9 vs 9 / 11 vs 11 condicionados"
       }
+    };
+
+    const dayMeta = {
+      1: { label: "Día 1 · Lunes", pillar: "fisico", pillarLabel: "Físico" },
+      2: { label: "Día 2 · Miércoles", pillar: "tecnico", pillarLabel: "Técnico" },
+      3: { label: "Día 3 · Viernes", pillar: "tactico", pillarLabel: "Táctico" }
     };
 
     const weekThemes = [
@@ -787,197 +810,196 @@
       "Integración total y partidos condicionados"
     ];
 
-    // Plan base de 10 semanas x 3 pilares por categoría (150 sesiones)
     function buildDefaultPlan() {
       const templates = {
         sub6: {
-          fisico: [
-            ["Carrera libre y estatuas", 12, "Conos, 1 balón por niño", "Correr en diferentes direcciones; al silbato frenar en equilibrio sobre un pie."],
-            ["Salto de aros y canguros", 12, "8 aros, conos", "Saltar con pies juntos dentro de aros, rodear un cono y volver trotando."],
-            ["El semáforo motor", 12, "3 petos (verde, ámbar, rojo)", "Verde correr, ámbar caminar agachado, rojo congelarse como árbol."],
-            ["Cruce del río", 12, "Aros y cuerdas", "Desplazarse pisando solo los aros (piedras) sin caer al agua."],
-            ["Persigue la cola", 15, "Petos de colores", "Cada niño con un peto atrás; intentar quitar el peto al compañero sin chocar."],
-            ["Circuito de animales", 15, "Conos, vallas bajas", "Gatear como oso, saltar como rana y correr en zig-zag."],
-            ["Reacción por color", 12, "Conos de 4 colores", "Tocar el cono del color indicado lo más rápido posible y volver al centro."],
-            ["Relevos en parejas", 15, "Aros, balones", "Llevar el balón en las manos por un camino de conos y pasarlo al compañero."],
-            ["Equilibrio y freno", 12, "Balón y platos", "Caminar siguiendo líneas del campo; frenar el balón con la planta al silbato."],
-            ["Festival motriz final", 15, "Aros, conos, miniporterías", "Circuito completo combinando salto, zig-zag, equilibrio y toque final."]
+          1: [
+            ["Carrera libre y estatuas", "Conos, 1 balón/niño", "Correr en varias direcciones; al silbato frenar en equilibrio sobre un pie (4 series con pausas)."],
+            ["Salto de aros y canguros", "8 aros, conos", "Saltar con pies juntos dentro de aros, rodear un cono y volver trotando."],
+            ["El semáforo motor", "3 petos de color", "Verde correr, ámbar caminar agachado, rojo congelarse como árbol."],
+            ["Cruce del río", "Aros y cuerdas", "Desplazarse pisando solo los aros sin caer al agua; ida y vuelta en grupos."],
+            ["Persigue la cola", "Petos de colores", "Cada niño con un peto atrás; intentar quitar el peto al compañero sin chocar."],
+            ["Circuito de animales", "Conos, vallas bajas", "Gatear como oso, saltar como rana y correr en zig-zag."],
+            ["Reacción por color", "Conos de 4 colores", "Tocar el cono del color indicado lo más rápido posible y volver al centro."],
+            ["Relevos en parejas", "Aros, balones", "Llevar el balón en las manos por un camino de conos y pasarlo al compañero."],
+            ["Equilibrio y freno", "Balón y platos", "Caminar siguiendo líneas del campo; frenar el balón con la planta al silbato."],
+            ["Festival motriz final", "Aros, conos, arcos", "Circuito completo combinando salto, zig-zag, equilibrio y toque final."]
           ],
-          tecnico: [
-            ["Paseo del balón", 15, "1 balón por niño", "Conducir suave por todo el espacio evitando chocar con los amigos."],
-            ["Frenar con la suela", 15, "1 balón por niño, conos", "Conducir y detener el balón pisándolo al escuchar ¡Alto!."],
-            ["Toques de pingüino", 12, "1 balón por niño", "Pasar el balón suavemente de pie derecho a izquierdo en el sitio y avanzando."],
-            ["Derribar los bolos", 15, "Conos altos, balones", "Golpear con borde interno para derribar conos situados a 4 metros."],
-            ["Conducción por túneles", 15, "Arcos pequeños o conos", "Avanzar buscando pasar el balón por debajo de distintos arcos."],
-            ["El cazador de tesoros", 15, "Balones, 4 aros grandes", "Llevar balones desde el centro hasta la 'casa' usando solo los pies."],
-            ["Cambios de pie", 15, "1 balón por niño", "Conducir 3 pasos con derecha, frenar y seguir con izquierda."],
-            ["Pases en parejas cercanas", 15, "1 balón cada 2 niños", "Pasar y detener el balón a 3 metros contando cuántos pases seguidos logran."],
-            ["Tiro al arco grande", 15, "Miniporterías, balones", "Conducir 5 metros y patear a gol sin que nadie la quite."],
-            ["Giro de 180°", 15, "Conos, balones", "Ir hasta un cono, frenar con la planta, girar y regresar al inicio."]
+          2: [
+            ["Paseo del balón", "1 balón/niño", "Conducir suave por todo el espacio evitando chocar con los amigos."],
+            ["Frenar con la suela", "1 balón/niño, conos", "Conducir y detener el balón pisándolo al escuchar ¡Alto!."],
+            ["Toques de pingüino", "1 balón/niño", "Pasar el balón suavemente de pie derecho a izquierdo en el sitio y avanzando."],
+            ["Derribar los bolos", "Conos altos, balones", "Golpear con borde interno para derribar conos situados a 4 metros."],
+            ["Conducción por túneles", "Arcos pequeños", "Avanzar buscando pasar el balón por debajo de distintos arcos."],
+            ["El cazador de tesoros", "Balones, 4 aros", "Llevar balones desde el centro hasta la 'casa' usando solo los pies."],
+            ["Cambios de pie", "1 balón/niño", "Conducir 3 pasos con derecha, frenar y seguir con izquierda."],
+            ["Pases en parejas cercanas", "1 balón cada 2", "Pasar y detener el balón a 3 metros contando pases seguidos."],
+            ["Tiro al arco grande", "Miniporterías", "Conducir 5 metros y patear a gol sin oposición."],
+            ["Giro de 180°", "Conos, balones", "Ir hasta un cono, frenar con la planta, girar y regresar al inicio."]
           ],
-          tactico: [
-            ["Lobos y ovejas (1 vs 1)", 15, "Balones, 2 zonas", "Cruzar un cuadrado con el balón sin que el compañero lo toque."],
-            ["Dos porterías para anotar", 15, "4 conos, balones", "Elegir cualquiera de dos porterías libres para meter gol."],
-            ["Vaciar el campo", 15, "Varios balones", "Dos equipos; patear todos los balones hacia la zona del equipo contrario."],
-            ["Juego 2 vs 2 libre", 18, "Petos, 2 miniporterías", "Primeros juegos reducidos buscando reconocer hacia qué arco atacar."],
-            ["Atrapa al ladrón", 15, "Balones, petos", "Defender un balón dentro de un aro mientras otro intenta tocarlo."],
-            ["Partidito 3 vs 3 sin arquero", 20, "Petos, miniporterías", "Fomentar que todos participen y celebren los goles juntos."],
-            ["Atacar y volver", 15, "Conos, miniporterías", "Tras patear al arco, regresar rápido corriendo a tocar la propia portería."],
-            ["Mini torneo 2 vs 2", 20, "Petos, 2 campos", "Rotación cada 3 minutos para que todos jueguen con distintos compañeros."],
-            ["El gol de pase", 15, "Petos, 4 conos", "Antes de patear, intentar dar un pase a un amigo."],
-            ["Partido libre guiado", 20, "Petos, miniporterías", "Juego 3 vs 3 aplicando conducción, freno y respeto por el rival."]
+          3: [
+            ["Lobos y ovejas (1 vs 1)", "Balones, 2 zonas", "Cruzar un cuadrado con el balón sin que el compañero lo toque."],
+            ["Dos porterías para anotar", "4 conos, balones", "Elegir cualquiera de dos porterías libres para meter gol."],
+            ["Vaciar el campo", "Varios balones", "Dos equipos; patear todos los balones hacia la zona contraria."],
+            ["Juego 2 vs 2 libre", "Petos, miniporterías", "Primeros juegos reducidos reconociendo hacia qué arco atacar."],
+            ["Atrapa al ladrón", "Balones, petos", "Defender un balón dentro de un aro mientras otro intenta tocarlo."],
+            ["Partidito 3 vs 3 guiado", "Petos, miniporterías", "Fomentar participación de todos y celebrar goles juntos."],
+            ["Atacar y volver", "Conos, miniporterías", "Tras patear al arco, regresar rápido corriendo a tocar la propia portería."],
+            ["Mini torneo 2 vs 2", "Petos, 2 campos", "Rotación cada 3 min para jugar con distintos compañeros."],
+            ["El gol de pase", "Petos, 4 conos", "Antes de patear, intentar dar un pase a un amigo."],
+            ["Festival libre guiado", "Petos, miniporterías", "Juego 3 vs 3 aplicando conducción, freno y respeto."]
           ]
         },
         sub8: {
-          fisico: [
-            ["Escalera básica + sprint", 15, "Escalera, 4 conos", "Apoyos frontales en escalera y salida corta de 5 m sin balón."],
-            ["Cambios de dirección en Y", 15, "4 conos", "Salir en carrera, frenar y elegir rama izquierda o derecha según señal."],
-            ["Saltos laterales + reacción", 15, "Vallas bajas, platos", "Saltar 3 vallas laterales y salir al color que indique el entrenador."],
-            ["Relevos en zig-zag", 15, "6 conos por fila", "Ida en zig-zag, vuelta en línea recta y choque de mano al compañero."],
-            ["Coordinación con balón", 15, "Escalera, balones", "Cruzar escalera y recibir un pase raso al salir."],
-            ["Agilidad en estrella", 15, "5 platos", "Tocar cada cono externo regresando siempre al centro."],
-            ["Carrera de reacción 1 vs 1", 15, "Conos, 1 balón", "Salida al silbato para llegar primero al balón situado a 8 m."],
-            ["Fuerza lúdica (carretillas)", 12, "Colchonetas o césped", "Juegos de empuje suave y equilibrio en parejas."],
-            ["Sprint con freno en cuadro", 15, "4 platos", "Acelerar 8 m y frenar dentro de un cuadro de 2x2 m."],
-            ["Circuito integral Sub-8", 18, "Escalera, aros, conos", "Coordinación, salto, giro y pase final con velocidad controlada."]
+          1: [
+            ["Escalera básica + sprint", "Escalera, 4 conos", "Apoyos frontales en escalera y salida corta de 5 m sin balón."],
+            ["Cambios de dirección en Y", "4 conos", "Salir en carrera, frenar y elegir rama izquierda o derecha según señal."],
+            ["Saltos laterales + reacción", "Vallas bajas, platos", "Saltar 3 vallas laterales y salir al color que indique el entrenador."],
+            ["Relevos en zig-zag", "6 conos/fila", "Ida en zig-zag, vuelta en línea recta y choque de mano al compañero."],
+            ["Coordinación con balón", "Escalera, balones", "Cruzar escalera y recibir un pase raso al salir."],
+            ["Agilidad en estrella", "5 platos", "Tocar cada cono externo regresando siempre al centro."],
+            ["Carrera de reacción 1 vs 1", "Conos, 1 balón", "Salida al silbato para llegar primero al balón situado a 8 m."],
+            ["Fuerza lúdica (equilibrio)", "Colchonetas/césped", "Juegos de empuje suave, carretillas cortas y equilibrio en parejas."],
+            ["Sprint con freno en cuadro", "4 platos", "Acelerar 8 m y frenar dentro de un cuadro de 2×2 m."],
+            ["Circuito integral Sub-8", "Escalera, aros, conos", "Coordinación, salto, giro y pase final con velocidad controlada."]
           ],
-          tecnico: [
-            ["Conducción con ambos pies", 15, "Balones, conos", "Alternar borde interno y externo en un rectángulo de 15x10 m."],
-            ["Control y pase raso", 15, "Balones, 4 conos", "Parejas a 6 m: control con un pie, pase con el otro (borde interno)."],
-            ["Regate simple (finta)", 15, "Conos como rivales", "Acercarse al cono, amagar a un lado y salir por el contrario."],
-            ["Conducción en zig-zag veloz", 15, "6 conos", "Completar el slalom mirando hacia adelante entre toques."],
-            ["Recorte con suela", 15, "Balones, platos", "Pisar y arrastrar hacia atrás o al costado al llegar al plato."],
-            ["Pase en triángulo", 15, "3 conos, 1 balón", "Pasar al compañero y desplazarse al cono libre."],
-            ["Tiro de precisión", 15, "Portería con zonas", "Anotar apuntando a las esquinas bajas desde 8 metros."],
-            ["Control aéreo sencillo", 15, "1 balón cada 2", "Lanzar el balón suavemente con las manos para amortiguar con muslo o pie."],
-            ["Pared básica en parejas", 15, "4 conos, balones", "Dar pase, superar el cono en carrera y recibir la devolución."],
-            ["Circuito técnico completo", 18, "Conos, portería", "Zig-zag + recorte + pase + devolución + definición."]
+          2: [
+            ["Conducción con ambos pies", "Balones, conos", "Alternar borde interno y externo en un rectángulo de 15×10 m."],
+            ["Control y pase raso", "Balones, 4 conos", "Parejas a 6 m: control con un pie, pase con el otro (borde interno)."],
+            ["Regate simple (finta)", "Conos como rivales", "Acercarse al cono, amagar a un lado y salir por el contrario."],
+            ["Conducción en zig-zag veloz", "6 conos", "Completar el slalom mirando hacia adelante entre toques."],
+            ["Recorte con suela", "Balones, platos", "Pisar y arrastrar hacia atrás o al costado al llegar al plato."],
+            ["Pase en triángulo", "3 conos, 1 balón", "Pasar al compañero y desplazarse al cono libre."],
+            ["Tiro de precisión", "Portería con zonas", "Anotar apuntando a las esquinas bajas desde 8 metros."],
+            ["Control aéreo sencillo", "1 balón cada 2", "Lanzar el balón suavemente con las manos para amortiguar con muslo o pie."],
+            ["Pared básica en parejas", "4 conos, balones", "Dar pase, superar el cono en carrera y recibir la devolución."],
+            ["Circuito técnico completo", "Conos, portería", "Zig-zag + recorte + pase + devolución + definición."]
           ],
-          tactico: [
-            ["Rondo 3 vs 1", 15, "4 platos, 1 balón", "Primer rondo en cuadro 7x7 m buscando siempre el pase al libre."],
-            ["Duelo 1 vs 1 con 2 metas", 15, "Conos, miniporterías", "Atacar una portería y cambiar si el defensor tapa ese lado."],
-            ["Juego 2 vs 1 ofensivo", 18, "Petos, miniporterías", "Reconocer cuándo conducir para fijar y cuándo pasar al libre."],
-            ["Ocupar carriles (3 vs 3)", 18, "Platos divisorios", "Dividir en 2 carriles y evitar que todos corran juntos por el balón."],
-            ["Transición gol-defensa", 18, "Petos, 2 arcos", "Al perder el balón, presionar 5 segundos para recuperarlo."],
-            ["4 vs 4 con comodín", 20, "Petos, porterías", "Un comodín juega siempre con quien tiene el balón (superioridad)."],
-            ["Línea de pase libre", 15, "Platos, balones", "En parejas con un defensor en medio, abrirse para recibir sin intercepción."],
-            ["Contraataque 2 vs 2", 18, "Petos, 2 arcos", "Finalizar rápido antes de que el rival se organice."],
-            ["Posesión 3 vs 2", 18, "Petos, espacio 15x15", "Mantener 4 pases seguidos sin salir del cuadrado."],
-            ["Partido 5 vs 5 temático", 22, "Petos, porterías", "Premiar con punto extra el gol que viene de un pase filtrado."]
+          3: [
+            ["Rondo 3 vs 1", "4 platos, 1 balón", "Primer rondo en cuadro 7×7 m buscando siempre el pase al libre."],
+            ["Duelo 1 vs 1 con 2 metas", "Conos, miniporterías", "Atacar una portería y cambiar si el defensor tapa ese lado."],
+            ["Juego 2 vs 1 ofensivo", "Petos, miniporterías", "Reconocer cuándo conducir para fijar y cuándo pasar al libre."],
+            ["Ocupar carriles (3 vs 3)", "Platos divisorios", "Dividir en 2 carriles y evitar correr todos juntos por el balón."],
+            ["Transición gol-defensa", "Petos, 2 arcos", "Al perder el balón, presionar 5 segundos para recuperarlo."],
+            ["4 vs 4 con comodín", "Petos, porterías", "Un comodín juega siempre con quien tiene el balón (superioridad)."],
+            ["Línea de pase libre", "Platos, balones", "En parejas con un defensor en medio, abrirse para recibir libre."],
+            ["Contraataque 2 vs 2", "Petos, 2 arcos", "Finalizar rápido antes de que el rival se organice."],
+            ["Posesión 3 vs 2", "Petos, 15×15 m", "Mantener 4 pases seguidos sin salir del cuadrado."],
+            ["Evaluación 4 vs 4 temático", "Petos, porterías", "Premiar con punto extra el gol que viene de un pase filtrado."]
           ]
         },
         sub10: {
-          fisico: [
-            ["Frecuencia en escalera + pase", 15, "Escalera, balón", "Trabajo rápido de pies + control orientado al recibir."],
-            ["Aceleración 10 m en curva", 15, "Platos curvos", "Carrera en arco con balón y sin balón manteniendo equilibrio."],
-            ["Multisaltos + perfilado", 15, "4 vallas bajas", "Saltos bipodales y giro de cadera para quedar perfilado al pase."],
-            ["Agilidad en T", 15, "4 conos", "Desplazamiento frontal, lateral derecha, lateral izquierda y retroceso."],
-            ["Velocidad de reacción visual", 15, "2 petos de color", "Salir hacia la puerta del color que levanta el entrenador."],
-            ["Core lúdico + movilidad", 12, "Colchonetas", "Planchas cortas (20 s), equilibrio unipodal y movilidad de cadera."],
-            ["Relevos con cambio de ritmo", 15, "Conos a 5 y 15 m", "Acelerar, frenar en seco y volver a acelerar hacia la meta."],
-            ["Circuito anaeróbico lúdico", 15, "Conos, balones", "Postas de 15 s de trabajo / 30 s de pausa activa con balón."],
-            ["Duelos físicos limpios", 12, "1 balón por pareja", "Protección del balón con el brazo y el cuerpo en espacio reducido."],
-            ["Test físico-técnico guiado", 18, "Cronómetro, conos", "Circuito estandarizado para medir mejora de agilidad y velocidad."]
+          1: [
+            ["Frecuencia en escalera + pase", "Escalera, balón", "Trabajo rápido de pies + control orientado al recibir."],
+            ["Aceleración 10 m en curva", "Platos curvos", "Carrera en arco con balón y sin balón manteniendo equilibrio."],
+            ["Multisaltos + perfilado", "4 vallas bajas", "Saltos bipodales y giro de cadera para quedar perfilado al pase."],
+            ["Agilidad en T", "4 conos", "Desplazamiento frontal, lateral derecha, izquierda y retroceso."],
+            ["Velocidad de reacción visual", "2 petos de color", "Salir hacia la puerta del color que levanta el entrenador."],
+            ["Core lúdico + movilidad", "Colchonetas", "Planchas cortas (20 s), equilibrio unipodal y movilidad de cadera."],
+            ["Relevos con cambio de ritmo", "Conos a 5 y 15 m", "Acelerar, frenar en seco y volver a acelerar hacia la meta."],
+            ["Circuito intermitente lúdico", "Conos, balones", "Postas de 15 s de trabajo / 30 s de pausa activa con balón."],
+            ["Duelos físicos limpios", "1 balón/pareja", "Protección del balón con el cuerpo en espacio reducido."],
+            ["Test físico-técnico guiado", "Cronómetro, conos", "Circuito estandarizado para medir mejora de agilidad y velocidad."]
           ],
-          tecnico: [
-            ["Control orientado (primer toque)", 18, "Conos, balones", "Recibir con borde interno dejando el balón adelantado hacia la salida."],
-            ["Pase en Y (perfil corporal)", 18, "4 conos, balones", "Abrir el cuerpo antes de recibir para ver al siguiente compañero."],
-            ["Conducción con cambios de velocidad", 15, "Platos, balones", "Lento en zona verde, máximo ritmo en zona azul."],
-            ["Finta + cambio de ritmo 1 vs 1", 18, "Conos, miniporterías", "Bicicleta o amago exterior y explosión hacia el espacio libre."],
-            ["Pared y tercer pase", 18, "4 conos, petos", "Combinación rápida a 1-2 toques en zona lateral."],
-            ["Pase tenso y control", 15, "Balones, platos", "Mejorar firmeza del tobillo para pases rasos a 12-15 metros."],
-            ["Centro raso y definición", 18, "Balones, portería", "Desborde por banda, centro atrás y remate de primera."],
-            ["Juego aéreo básico (cabeceo)", 12, "Balón blando", "Técnica de frente con ojos abiertos desde lanzamiento suave."],
-            ["Cambio de orientación corto", 18, "Platos, balones", "Recibir por izquierda, girar y jugar al lado derecho en 2 toques."],
-            ["Estación técnica integral", 20, "Conos, portería", "Control orientado + pared + conducción veloz + disparo."]
+          2: [
+            ["Control orientado (1er toque)", "Conos, balones", "Recibir con borde interno dejando el balón adelantado hacia la salida."],
+            ["Pase en Y (perfil corporal)", "4 conos, balones", "Abrir el cuerpo antes de recibir para ver al siguiente compañero."],
+            ["Conducción cambio de ritmo", "Platos, balones", "Lento en zona verde, máximo ritmo en zona azul."],
+            ["Finta + explosión 1 vs 1", "Conos, miniporterías", "Bicicleta o amago exterior y explosión hacia el espacio libre."],
+            ["Pared y tercer pase", "4 conos, petos", "Combinación rápida a 1–2 toques en zona lateral."],
+            ["Pase tenso y control", "Balones, platos", "Mejorar firmeza del tobillo para pases rasos a 12–15 metros."],
+            ["Centro raso y definición", "Balones, portería", "Desborde por banda, centro atrás y remate de primera."],
+            ["Juego aéreo básico (cabeceo)", "Balón blando", "Técnica de frente con ojos abiertos desde lanzamiento suave."],
+            ["Cambio de orientación corto", "Platos, balones", "Recibir por izquierda, girar y jugar al lado derecho en 2 toques."],
+            ["Estación técnica integral", "Conos, portería", "Control orientado + pared + conducción veloz + disparo."]
           ],
-          tactico: [
-            ["Rondo 4 vs 1 / 4 vs 2", 18, "4 platos, 1 balón", "Buscar líneas de pase diagonales y no quedarse quieto tras pasar."],
-            ["Juego de posición 3 vs 3 + 2", 20, "Petos, 2 zonas", "Comodines por fuera para dar amplitud y mantener posesión."],
-            ["Superioridad 3 vs 2 en avance", 20, "Petos, porterías", "Atacar rápido fijando al central antes de habilitar al extremo."],
-            ["Transición defensa-ataque", 20, "Petos, arcos", "Al recuperar el balón, buscar salida vertical en 3 pases."],
-            ["Presión coordinada en bloque", 18, "Conos, petos", "Cerrar líneas de pase interiores obligando al rival a ir a banda."],
-            ["Amplitud y carriles (7 vs 7)", 22, "Platos divisorios", "Usar todo el ancho del campo para estirar la defensa rival."],
-            ["Rondo direccional (progresión)", 18, "2 cuadros pegados", "Dar 3 pases en un cuadro y cambiar al otro lado."],
-            ["Atacar al espacio libre", 20, "Petos, miniporterías", "Desmarques de ruptura a espalda de la defensa."],
-            ["Defensa de área y coberturas", 18, "Petos, portería", "Compañero cerca presiona; el segundo guarda la espalda."],
-            ["Partido 7 vs 7 evaluativo", 25, "Petos, campo reducido", "Aplicar perfiles, amplitud y juego combinativo desde atrás."]
+          3: [
+            ["Rondo 4 vs 1 / 4 vs 2", "4 platos, 1 balón", "Buscar líneas de pase diagonales y moverse tras pasar."],
+            ["Juego de posición 3 vs 3 + 2", "Petos, 2 zonas", "Comodines por fuera para dar amplitud y mantener posesión."],
+            ["Superioridad 3 vs 2 en avance", "Petos, porterías", "Fijar al central antes de habilitar al extremo libre."],
+            ["Transición defensa-ataque", "Petos, arcos", "Al recuperar el balón, buscar salida vertical en 3 pases."],
+            ["Presión coordinada en bloque", "Conos, petos", "Cerrar líneas de pase interiores obligando al rival a ir a banda."],
+            ["Amplitud y carriles (7 vs 7)", "Platos divisorios", "Usar todo el ancho del campo para estirar la defensa rival."],
+            ["Rondo direccional", "2 cuadros pegados", "Dar 3 pases en un cuadro y cambiar al otro lado."],
+            ["Atacar al espacio libre", "Petos, miniporterías", "Desmarques de ruptura a espalda de la defensa."],
+            ["Defensa de área y coberturas", "Petos, portería", "Compañero cerca presiona; el segundo guarda la espalda."],
+            ["Partido 7 vs 7 evaluativo", "Petos, campo medio", "Aplicar perfiles, amplitud y juego combinativo desde atrás."]
           ]
         },
         sub12: {
-          fisico: [
-            ["Velocidad gestual + pase", 15, "Escalera, vallas, balón", "Apoyos rápidos y salida explosiva de 10 m con devolución."],
-            ["Fuerza funcional (autocarga)", 15, "Colchonetas", "Sentadillas, zancadas, planchas laterales y estabilidad de tobillo."],
-            ["RSA básico (sprints repetidos)", 15, "Conos a 15 m", "6 sprints de 15 m con 25 s de recuperación activa."],
-            ["Agilidad reactiva 1 vs 1", 15, "Conos, petos", "Reaccionar al movimiento del atacante para frenar su salida."],
-            ["Desplazamientos defensivos", 15, "Platos", "Perfilado lateral en zig-zag manteniendo centro de gravedad bajo."],
-            ["Potencia de salto + cabeceo", 15, "Vallas, balones", "Salto unipodal/bipodal controlado y apoyo estable al caer."],
-            ["Cambios de dirección 180°", 15, "Conos a 10 m", "Frenada excéntrica controlada y arranque hacia lado opuesto."],
-            ["Resistencia integrada (4 vs 4)", 18, "Petos, 20x20 m", "Series de 3 min alta intensidad por 1.5 min descanso."],
-            ["Core anti-rotación", 12, "Bandas o balón", "Ejercicios de estabilidad central para proteger duelos."],
-            ["Circuito de velocidad total", 18, "Escalera, conos, balón", "Integración física con definición final."]
+          1: [
+            ["Velocidad gestual + pase", "Escalera, vallas, balón", "Apoyos rápidos y salida explosiva de 10 m con devolución."],
+            ["Fuerza funcional (autocarga)", "Colchonetas", "Sentadillas, zancadas, planchas laterales y estabilidad de tobillo."],
+            ["RSA básico (sprints repetidos)", "Conos a 15 m", "6 sprints de 15 m con 25 s de recuperación activa."],
+            ["Agilidad reactiva 1 vs 1", "Conos, petos", "Reaccionar al movimiento del atacante para frenar su salida."],
+            ["Desplazamientos defensivos", "Platos", "Perfilado lateral en zig-zag manteniendo centro de gravedad bajo."],
+            ["Potencia de salto + cabeceo", "Vallas, balones", "Salto unipodal/bipodal controlado y apoyo estable al caer."],
+            ["Cambios de dirección 180°", "Conos a 10 m", "Frenada excéntrica controlada y arranque hacia lado opuesto."],
+            ["Resistencia integrada (4 vs 4)", "Petos, 20×20 m", "Series de 3 min alta intensidad por 1.5 min de descanso."],
+            ["Core anti-rotación", "Bandas o balón", "Ejercicios de estabilidad central para proteger duelos."],
+            ["Circuito de velocidad total", "Escalera, conos, balón", "Integración física con definición final."]
           ],
-          tecnico: [
-            ["Perfilación y control orientado", 18, "Conos, balones", "Recibir con la pierna más lejana al rival para ganar ventaja."],
-            ["Pase filtrado entre líneas", 18, "Conos como rivales", "Detectar el pasillo y dar pase raso con ventaja al desmarque."],
-            ["Cambio de orientación medio", 18, "Balones, platos", "Pase largo raso o media altura con empeine interior."],
-            ["Paredes y desmarque de apoyo", 18, "Petos, conos", "Combinar rápido para romper la primera línea de presión."],
-            ["1 vs 1 en banda (desborde)", 18, "Conos, portería", "Fijar lateral, ganar línea de fondo y poner centro tenso."],
-            ["Remate de primera intención", 18, "Balones, portería", "Ajustar postura del cuerpo tras centro atrás o pase filtrado."],
-            ["Control orientado bajo presión", 18, "1 defensor pasivo/activo", "Proteger con el cuerpo mientras se orienta el primer toque."],
-            ["Salida con balón (portero+central)", 18, "Portería, conos", "Pases firmes a pie bueno del compañero para evitar robos."],
-            ["Voleas y semivoleas", 15, "Balones, portería", "Coordinación ojo-pie y control de empeine para finalizar."],
-            ["Secuencia técnica de partido", 20, "Conos, petos, arcos", "Control + cambio de orientación + pared + tiro."]
+          2: [
+            ["Perfilación y control orientado", "Conos, balones", "Recibir con la pierna más lejana al rival para ganar ventaja."],
+            ["Pase filtrado entre líneas", "Conos como rivales", "Detectar el pasillo y dar pase raso con ventaja al desmarque."],
+            ["Cambio de orientación medio", "Balones, platos", "Pase largo raso o media altura con empeine interior."],
+            ["Paredes y desmarque de apoyo", "Petos, conos", "Combinar rápido para romper la primera línea de presión."],
+            ["1 vs 1 en banda (desborde)", "Conos, portería", "Fijar lateral, ganar línea de fondo y poner centro tenso."],
+            ["Remate de primera intención", "Balones, portería", "Ajustar postura del cuerpo tras centro atrás o pase filtrado."],
+            ["Control orientado bajo presión", "Defensor pasivo/activo", "Proteger con el cuerpo mientras se orienta el primer toque."],
+            ["Salida con balón (portero+central)", "Portería, conos", "Pases firmes a pie bueno del compañero para evitar robos."],
+            ["Voleas y semivoleas", "Balones, portería", "Coordinación ojo-pie y control de empeine para finalizar."],
+            ["Secuencia técnica de partido", "Conos, petos, arcos", "Control + cambio de orientación + pared + tiro."]
           ],
-          tactico: [
-            ["Rondo 4 vs 2 (estilo Barça)", 20, "Cuadro 10x10 m", "Obligatorio buscar el pase por dentro antes de repetir por fuera."],
-            ["Juego de posición 4 vs 4 + 3", 22, "Petos, 2 zonas", "Comodines en extremos y pivote central para superioridad constante."],
-            ["Tercer hombre básico", 20, "Conos, petos", "Pase al punta/interior de espaldas y descarga al compañero que llega de cara."],
-            ["Presión tras pérdida (6 s)", 20, "Petos, espacio medio", "Al perderla, cerrar inmediatamente al poseedor durante 6 segundos."],
-            ["Salida de balón 4 vs 2", 20, "Portería, miniporterías", "Atravesar conducción o pase por alguna de las 3 puertas rivales."],
-            ["Basculación defensiva", 18, "Petos, campo medio", "Mover la línea de 4 en bloque hacia el lado del balón."],
-            ["Atacar bloque bajo", 22, "Petos, portería grande", "Circular rápido de lado a lado hasta abrir espacio interior."],
-            ["Transiciones 3 vs 2 y 2 vs 3", 20, "Petos, 2 porterías", "Tomar decisión de verticalidad o pausa según ventaja."],
-            ["Balón parado creativo", 18, "Conos, petos", "2 variantes de córner corto buscando superioridad 2 vs 1."],
-            ["Partido 9 vs 9 táctico", 25, "Petos, campo completo", "Objetivos: salida limpia, rondo en mediocampo y presión tras pérdida."]
+          3: [
+            ["Rondo 4 vs 2 (pase interior)", "Cuadro 10×10 m", "Obligatorio buscar el pase por dentro antes de repetir por fuera."],
+            ["Juego de posición 4 vs 4 + 3", "Petos, 2 zonas", "Comodines en extremos y pivote central para superioridad."],
+            ["Tercer hombre básico", "Conos, petos", "Pase al punta/interior de espaldas y descarga al que llega de cara."],
+            ["Presión tras pérdida (6 s)", "Petos, espacio medio", "Al perderla, cerrar inmediatamente al poseedor durante 6 segundos."],
+            ["Salida de balón 4 vs 2", "Portería, miniporterías", "Atravesar con conducción o pase alguna de las 3 puertas rivales."],
+            ["Basculación defensiva", "Petos, campo medio", "Mover la línea de 4 en bloque hacia el lado del balón."],
+            ["Atacar bloque bajo", "Petos, portería grande", "Circular rápido de lado a lado hasta abrir espacio interior."],
+            ["Transiciones 3 vs 2 y 2 vs 3", "Petos, 2 porterías", "Tomar decisión de verticalidad o pausa según ventaja."],
+            ["Balón parado creativo", "Conos, petos", "2 variantes de córner corto buscando superioridad 2 vs 1."],
+            ["Partido 9 vs 9 táctico", "Petos, campo completo", "Objetivos: salida limpia, rondo en mediocampo y presión tras pérdida."]
           ]
         },
         sub15: {
-          fisico: [
-            ["Fuerza tren inferior + sprint", 18, "Vallas, conos", "Sentadilla búlgara/saltos reactivos seguidos de sprint de 15 m."],
-            ["RSA competitivo (6×25 m)", 18, "Cronómetro, conos", "Sprints repetidos con giro de 180° y pausa incompleta."],
-            ["Estabilidad y prevención FIFA 11+", 15, "Bandas, colchonetas", "Trabajo excéntrico de isquiotibiales y propiocepción de tobillo/rodilla."],
-            ["Resistencia específica (SSG)", 20, "Petos, 25x25 m", "3 bloques de 4 min (5 vs 5) a alta intensidad con balón."],
-            ["Aceleración y frenada excéntrica", 18, "Conos, platos", "Cortes agresivos de 45° y 90° en carreras de 12 metros."],
-            ["Potencia aeróbica intermitente", 18, "Platos, cronómetro", "15 s carrera rápida / 15 s recuperación activa (con/sin balón)."],
-            ["Duelos cuerpo a cuerpo", 15, "Balones, espacio corto", "Ganar la posición legalmente usando hombro y centro de gravedad."],
-            ["Velocidad de reacción táctica", 15, "Petos de colores", "Salida a sprint según señal visual o pérdida del balón."],
-            ["Core funcional y movilidad", 15, "Colchonetas, bandas", "Refuerzo lumbar/abdominal y movilidad articular post-carga."],
-            ["Microciclo tapón / activación", 15, "Conos, balones", "Activación rápida pre-partido con rondos intensos y chispas cortas."]
+          1: [
+            ["Fuerza tren inferior + sprint", "Vallas, conos", "Sentadilla búlgara/saltos reactivos seguidos de sprint de 15 m."],
+            ["RSA competitivo (6×25 m)", "Cronómetro, conos", "Sprints repetidos con giro de 180° y pausa incompleta."],
+            ["Prevención FIFA 11+ avanzada", "Bandas, colchonetas", "Trabajo excéntrico de isquiotibiales y propiocepción de rodilla/tobillo."],
+            ["Resistencia específica (SSG)", "Petos, 25×25 m", "3 bloques de 4 min (5 vs 5) a alta intensidad con balón."],
+            ["Aceleración y frenada excéntrica", "Conos, platos", "Cortes agresivos de 45° y 90° en carreras de 12 metros."],
+            ["Potencia aeróbica intermitente", "Platos, cronómetro", "15 s carrera rápida / 15 s recuperación activa."],
+            ["Duelos cuerpo a cuerpo", "Balones, espacio corto", "Ganar la posición legalmente usando hombro y centro de gravedad."],
+            ["Velocidad de reacción táctica", "Petos de colores", "Salida a sprint según señal visual o pérdida del balón."],
+            ["Core funcional y movilidad", "Colchonetas, bandas", "Refuerzo lumbar/abdominal y movilidad articular post-carga."],
+            ["Activación rápida de semana", "Conos, balones", "Chispas cortas, coordinación veloz y rondos de alta frecuencia."]
           ],
-          tecnico: [
-            ["Pase tenso entre líneas (1-2 toques)", 20, "Conos, balones", "Precisión máxima y recepción orientada con pierna lejana."],
-            ["Escaneo visual antes de recibir", 18, "Petos de colores detrás", "Obligación de mirar el color detrás antes de tocar el balón."],
-            ["Control orientado de alta velocidad", 18, "Balones, platos", "Mantener velocidad de avance tras recibir balón dividido o largo."],
-            ["Desborde y centro a segundo palo", 20, "Balones, portería", "Ganar duelo exterior con cambio de ritmo y elegir tipo de centro."],
-            ["Cambio de orientación de 30 m", 18, "Balones, 2 zonas", "Precisión en desplazamiento largo al extremo opuesto."],
-            ["Finalización tras control orientado", 20, "Portería, defensores", "Resolver en máximo 2 toques bajo acoso del central."],
-            ["Salida con presión alta rival", 20, "Portería, petos", "Dominio de pase interior del portero y perfiles de centrales."],
-            ["Cobertura de balón de espaldas", 18, "1 balón por pareja", "Recibir de espaldas, temporizar y descargar sin perderla."],
-            ["Tiro de media distancia", 15, "Balones, portería", "Golpeo seco tras pared frontal o segunda jugada."],
-            ["Circuito técnico de élite", 22, "Conos, petos, arco", "Escaneo + pase tenso + tercer hombre + definición."]
+          2: [
+            ["Pase tenso entre líneas", "Conos, balones", "Precisión máxima a 1–2 toques y recepción con pierna lejana."],
+            ["Escaneo visual antes de recibir", "Petos de color detrás", "Mirar el color detrás antes de tocar el balón."],
+            ["Control orientado alta velocidad", "Balones, platos", "Mantener velocidad de avance tras recibir balón largo."],
+            ["Desborde y centro 2º palo", "Balones, portería", "Ganar duelo exterior con cambio de ritmo y elegir tipo de centro."],
+            ["Cambio de orientación 30 m", "Balones, 2 zonas", "Precisión en desplazamiento largo al extremo opuesto."],
+            ["Finalización tras control", "Portería, defensores", "Resolver en máximo 2 toques bajo acoso del central."],
+            ["Salida ante presión alta", "Portería, petos", "Dominio de pase interior del portero y perfiles de centrales."],
+            ["Cobertura de balón de espaldas", "1 balón/pareja", "Recibir de espaldas, temporizar y descargar sin perderla."],
+            ["Tiro de media distancia", "Balones, portería", "Golpeo seco tras pared frontal o segunda jugada."],
+            ["Circuito técnico de élite", "Conos, petos, arco", "Escaneo + pase tenso + tercer hombre + definición."]
           ],
-          tactico: [
-            ["Rondo 5 vs 2 / 6 vs 3", 20, "Cuadro 12x12 m", "Encontrar siempre al hombre libre y fijar para liberar."],
-            ["Juego de posición 7 vs 7 + 2", 24, "Petos, medio campo", "División en 5 carriles verticales y ocupación racional de alturas."],
-            ["Tercer hombre en progresión", 22, "Petos, porterías", "Superar líneas rivales buscando al interior libre de cara."],
-            ["Presión alta (salto de líneas)", 22, "Petos, campo grande", "Cuándo saltar a presionar al lateral y cómo bascular el equipo."],
-            ["Transición defensiva inmediata", 20, "Petos, 2 zonas", "Activar la regla de los 5 segundos para recuperar o hacer falta táctica limpia."],
-            ["Ataque posicional vs 4-4-2", 24, "Petos, portería", "Crear superioridad en banda o por carril interior (half-space)."],
-            ["Defensa en bloque medio-bajo", 20, "Petos, espacio reducido", "Densidad interior, cerrar líneas de pase al punta y saltar al control malo."],
-            ["Superioridades en carriles exteriores", 22, "Petos, conos", "Doblaje del lateral, extremo interior y giro rápido del balón."],
-            ["Estrategia a balón parado", 20, "Petos, portería", "Defensa mixta en córner y 3 jugadas de falta lateral."],
-            ["Partido 11 vs 11 condicionado", 30, "Campo completo, petos", "Puntuar doble tras recuperación en campo rival o secuencia de tercer hombre."]
+          3: [
+            ["Rondo 5 vs 2 / 6 vs 3", "Cuadro 12×12 m", "Encontrar siempre al hombre libre y fijar para liberar."],
+            ["Juego de posición 7 vs 7 + 2", "Petos, medio campo", "División en 5 carriles verticales y ocupación de alturas."],
+            ["Tercer hombre en progresión", "Petos, porterías", "Superar líneas rivales buscando al interior libre de cara."],
+            ["Presión alta (salto de líneas)", "Petos, campo grande", "Cuándo saltar a presionar al lateral y cómo bascular el equipo."],
+            ["Transición defensiva 5 s", "Petos, 2 zonas", "Activar la regla de los 5 segundos para recuperar tras pérdida."],
+            ["Ataque posicional vs 4-4-2", "Petos, portería", "Crear superioridad en banda o por carril interior (half-space)."],
+            ["Defensa en bloque medio-bajo", "Petos, espacio medio", "Densidad interior, cerrar pase al punta y saltar al control malo."],
+            ["Superioridades en carriles", "Petos, conos", "Doblaje del lateral, extremo interior y giro rápido del balón."],
+            ["Estrategia a balón parado", "Petos, portería", "Defensa mixta en córner y 3 jugadas de falta lateral."],
+            ["Partido 11 vs 11 condicionado", "Campo completo, petos", "Puntuar doble tras recuperación en campo rival o tercer hombre."]
           ]
         }
       };
@@ -986,17 +1008,19 @@
       let idCounter = 1;
       for (const cat of Object.keys(templates)) {
         for (let w = 0; w < 10; w++) {
-          for (const pillar of ["fisico", "tecnico", "tactico"]) {
-            const [title, duration, materials, notes] = templates[cat][pillar][w];
+          for (const day of [1, 2, 3]) {
+            const [title, materials, mainText] = templates[cat][day][w];
+            const pillarLabel = dayMeta[day].pillarLabel;
             items.push({
               id: idCounter++,
               cat,
               week: w + 1,
-              pillar,
+              day,
               title,
-              duration,
               materials,
-              notes,
+              warmup: stages[cat].warmupDefault,
+              main: `${mainText} (Bloque principal de 50 min con pausas de hidratación y corrección).`,
+              match: `${stages[cat].matchFormat} aplicando el objetivo del día (${pillarLabel}: ${weekThemes[w].toLowerCase()}) (25 min).`,
               mediaType: "none",
               mediaUrl: "",
               done: false
@@ -1009,10 +1033,10 @@
 
     let sessions = JSON.parse(localStorage.getItem(STORAGE_KEY)) || buildDefaultPlan();
     let currentCat = "sub6";
-    let currentPillar = "all";
+    let currentDay = "all";
 
     const catBtns = document.querySelectorAll(".cat-btn");
-    const pillarBtns = document.querySelectorAll(".pillar-pill");
+    const dayBtns = document.querySelectorAll(".day-pill");
     const weekFilter = document.getElementById("weekFilter");
     const searchInput = document.getElementById("searchInput");
     const weeksContainer = document.getElementById("weeksContainer");
@@ -1056,9 +1080,9 @@
       const filtered = sessions.filter(s => {
         if (s.cat !== currentCat) return false;
         if (selectedWeek !== "all" && String(s.week) !== selectedWeek) return false;
-        if (currentPillar !== "all" && s.pillar !== currentPillar) return false;
+        if (currentDay !== "all" && String(s.day) !== currentDay) return false;
         if (query) {
-          const text = `${s.title} ${s.notes} ${s.materials || ""}`.toLowerCase();
+          const text = `${s.title} ${s.warmup} ${s.main} ${s.match} ${s.materials || ""}`.toLowerCase();
           if (!text.includes(query)) return false;
         }
         return true;
@@ -1069,19 +1093,18 @@
         return;
       }
 
-      // Agrupar por semana
       const grouped = {};
       filtered.forEach(s => {
         if (!grouped[s.week]) grouped[s.week] = [];
         grouped[s.week].push(s);
       });
 
-      const orderPillar = { fisico: 1, tecnico: 2, tactico: 3 };
       const sortedWeeks = Object.keys(grouped).map(Number).sort((a, b) => a - b);
 
       weeksContainer.innerHTML = sortedWeeks.map(w => {
-        const list = grouped[w].sort((a, b) => orderPillar[a.pillar] - orderPillar[b.pillar]);
+        const list = grouped[w].sort((a, b) => a.day - b.day);
         const cardsHtml = list.map(s => {
+          const meta = dayMeta[s.day] || dayMeta[1];
           let mediaHtml = "";
           if (s.mediaType === "image" && s.mediaUrl) {
             mediaHtml = `<div class="card-media"><img src="${s.mediaUrl}" alt="${s.title}" /></div>`;
@@ -1090,28 +1113,40 @@
             if (embed) mediaHtml = `<div class="card-media"><iframe src="${embed}" allowfullscreen></iframe></div>`;
           }
 
-          const pillarLabel = s.pillar === "fisico" ? "Físico" : s.pillar === "tecnico" ? "Técnico" : "Táctico";
           const linkHtml = s.mediaUrl
             ? `<a class="card-link" href="${s.mediaUrl}" target="_blank" rel="noopener noreferrer">Abrir recurso ↗</a>`
-            : `<span style="font-size:0.78rem;color:var(--muted);">Sin enlace</span>`;
+            : `<span style="font-size:0.78rem;color:var(--muted);">90 min total</span>`;
 
           return `
             <article class="card ${s.done ? "completed" : ""}">
               ${mediaHtml}
               <div class="card-body">
                 <div class="card-top">
-                  <span class="badge badge-${s.pillar}">${pillarLabel}</span>
+                  <div class="badges-wrap">
+                    <span class="day-tag">${meta.label}</span>
+                    <span class="badge badge-${meta.pillar}">${meta.pillarLabel}</span>
+                  </div>
                   <label class="check-label">
                     <input type="checkbox" ${s.done ? "checked" : ""} onchange="toggleDone(${s.id})" />
-                    Completado
+                    Hecho
                   </label>
                 </div>
                 <h4>${s.title}</h4>
-                <p>${s.notes}</p>
-                <div class="meta-row">
-                  <span><strong>Tiempo:</strong> ${s.duration} min</span>
-                  ${s.materials ? `<span><strong>Material:</strong> ${s.materials}</span>` : ""}
+                <div class="phases">
+                  <div class="phase-box warmup">
+                    <div class="phase-head"><span>1. Calentamiento</span><span>15 min</span></div>
+                    <p>${s.warmup}</p>
+                  </div>
+                  <div class="phase-box main">
+                    <div class="phase-head"><span>2. Parte Principal</span><span>50 min</span></div>
+                    <p>${s.main}</p>
+                  </div>
+                  <div class="phase-box match">
+                    <div class="phase-head"><span>3. Partido</span><span>25 min</span></div>
+                    <p>${s.match}</p>
+                  </div>
                 </div>
+                ${s.materials ? `<div class="meta-row"><span><strong>Material:</strong> ${s.materials}</span></div>` : ""}
                 <div class="card-footer">
                   ${linkHtml}
                   <div class="card-actions">
@@ -1128,7 +1163,7 @@
           <section class="week-block">
             <div class="week-header">
               <h3>Semana ${w}</h3>
-              <span class="week-theme">Enfoque: ${weekThemes[w - 1] || "Sesión personalizada"}</span>
+              <span class="week-theme">Enfoque semanal: ${weekThemes[w - 1] || "Sesiones personalizadas"}</span>
             </div>
             <div class="grid">${cardsHtml}</div>
           </section>
@@ -1155,15 +1190,16 @@
     window.openEdit = function (id) {
       const s = sessions.find(x => x.id === id);
       if (!s) return;
-      document.getElementById("modalTitle").textContent = "Editar sesión";
+      document.getElementById("modalTitle").textContent = "Editar sesión (90 min)";
       document.getElementById("editId").value = s.id;
       document.getElementById("catInput").value = s.cat;
       document.getElementById("weekInput").value = s.week;
-      document.getElementById("pillarInput").value = s.pillar;
-      document.getElementById("durationInput").value = s.duration;
+      document.getElementById("dayInput").value = s.day;
       document.getElementById("titleInput").value = s.title;
       document.getElementById("materialsInput").value = s.materials || "";
-      document.getElementById("notesInput").value = s.notes;
+      document.getElementById("warmupInput").value = s.warmup;
+      document.getElementById("mainInput").value = s.main;
+      document.getElementById("matchInput").value = s.match;
       document.getElementById("mediaTypeInput").value = s.mediaType || "none";
       document.getElementById("mediaUrlInput").value = s.mediaUrl || "";
       modal.classList.add("open");
@@ -1178,11 +1214,11 @@
       });
     });
 
-    pillarBtns.forEach(btn => {
+    dayBtns.forEach(btn => {
       btn.addEventListener("click", () => {
-        pillarBtns.forEach(b => b.classList.remove("active"));
+        dayBtns.forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        currentPillar = btn.dataset.pillar;
+        currentDay = btn.dataset.day;
         render();
       });
     });
@@ -1192,10 +1228,11 @@
 
     document.getElementById("openModalBtn").addEventListener("click", () => {
       form.reset();
-      document.getElementById("modalTitle").textContent = "Nueva sesión / ejercicio";
+      document.getElementById("modalTitle").textContent = "Nueva sesión (90 min)";
       document.getElementById("editId").value = "";
       document.getElementById("catInput").value = currentCat;
       document.getElementById("weekInput").value = weekFilter.value === "all" ? "1" : weekFilter.value;
+      document.getElementById("dayInput").value = currentDay === "all" ? "1" : currentDay;
       modal.classList.add("open");
     });
 
@@ -1213,11 +1250,12 @@
       const payload = {
         cat: document.getElementById("catInput").value,
         week: Number(document.getElementById("weekInput").value),
-        pillar: document.getElementById("pillarInput").value,
-        duration: Number(document.getElementById("durationInput").value),
+        day: Number(document.getElementById("dayInput").value),
         title: document.getElementById("titleInput").value.trim(),
         materials: document.getElementById("materialsInput").value.trim(),
-        notes: document.getElementById("notesInput").value.trim(),
+        warmup: document.getElementById("warmupInput").value.trim(),
+        main: document.getElementById("mainInput").value.trim(),
+        match: document.getElementById("matchInput").value.trim(),
         mediaType: document.getElementById("mediaTypeInput").value,
         mediaUrl: document.getElementById("mediaUrlInput").value.trim()
       };
@@ -1236,13 +1274,12 @@
       modal.classList.remove("open");
     });
 
-    // Exportar / Importar respaldo JSON
     document.getElementById("exportBtn").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(sessions, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "planificacion-futbol-base.json";
+      a.download = "planificacion-futbol-base-3dias.json";
       a.click();
       URL.revokeObjectURL(url);
     });
@@ -1273,7 +1310,13 @@
       reader.readAsText(file);
     });
 
-    // Modo oscuro persistente
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!confirm("¿Restablecer las 150 sesiones base? Se perderán cambios no exportados.")) return;
+      sessions = buildDefaultPlan();
+      saveData();
+      render();
+    });
+
     const themeToggle = document.getElementById("themeToggle");
     if (localStorage.getItem(THEME_KEY) === "dark") {
       document.body.classList.add("dark");
